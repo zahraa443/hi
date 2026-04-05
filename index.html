@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Open this 💌</title>
+
+  <style>
+    body {
+      text-align: center;
+      margin-top: 100px;
+      font-family: sans-serif;
+      background: #fff0f5;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: fixed;
+      top: -10px;
+      color: red;
+      font-size: 20px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+      }
+    }
+  </style>
+
+</head>
+<body>
+
+  <h2>Open this 💌</h2>
+
+  <button onclick="startLove()">Click karo 😌</button>
+
+  <p id="msg" style="margin-top:20px; font-size:20px;"></p>
+
+  <!-- 🎵 Song -->
+  <audio id="music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+  <script>
+    function startLove() {
+      document.getElementById("msg").innerHTML = 
+      "Happy Birthday khoty 😤💖<br><br>I love you so much 🥺💫";
+
+      document.getElementById("music").play();
+
+      // 💖 hearts rain
+      setInterval(() => {
+        let heart = document.createElement("div");
+        heart.innerHTML = "💖";
+        heart.className = "heart";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 5000);
+      }, 300);
+    }
+  </script>
+
+</body>
+</html>
